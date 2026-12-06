@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Claim - FraudShield</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🛡️ FraudShield</div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="claim.html">Check Claim</a>
+        <a href="history.html">History</a>
+    </div>
+</nav>
+
+<section class="form-section">
+
+    <div class="form-header">
+        <p class="tagline">CLAIM ANALYSIS</p>
+        <h1>Submit Insurance Claim</h1>
+        <p>Enter claim details to perform a fraud-risk assessment.</p>
+    </div>
+
+    <div class="claim-form">
+
+        <form onsubmit="analyzeClaim(event)">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Policy Number</label>
+                    <input type="text" id="policy" placeholder="POL123456" required>
+                </div>
+
+                <div>
+                    <label>Customer Name</label>
+                    <input type="text" id="customer" placeholder="Enter name" required>
+                </div>
+
+                <div>
+                    <label>Claim Amount</label>
+                    <input type="number" id="amount" placeholder="Enter amount" required>
+                </div>
+
+                <div>
+                    <label>Claim Type</label>
+                    <select id="claimType" required>
+                        <option value="">Select Claim Type</option>
+                        <option>Health Insurance</option>
+                        <option>Vehicle Insurance</option>
+                        <option>Life Insurance</option>
+                        <option>Property Insurance</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Accident / Incident Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div>
+                    <label>Previous Claims</label>
+                    <input type="number" id="previousClaims" min="0"
+                           placeholder="Number of previous claims" required>
+                </div>
+
+            </div>
+
+            <label>Claim Description</label>
+            <textarea id="description"
+                      placeholder="Describe the insurance claim..."
+                      required></textarea>
+
+            <button type="submit" class="btn primary full-btn">
+                🔍 Analyze Claim
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

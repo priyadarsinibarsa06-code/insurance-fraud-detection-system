@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Result - FraudShield</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🛡️ FraudShield</div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="claim.html">Check Claim</a>
+        <a href="history.html">History</a>
+    </div>
+</nav>
+
+<section class="result-section">
+
+    <div class="result-card">
+
+        <div class="result-icon" id="resultIcon">
+            🔍
+        </div>
+
+        <p class="tagline">CLAIM ASSESSMENT</p>
+
+        <h1 id="resultTitle">Analyzing Claim...</h1>
+
+        <div class="risk-circle">
+            <span id="riskScore">0%</span>
+            <small>Risk</small>
+        </div>
+
+        <p id="resultMessage">
+            Please wait while the claim is being assessed.
+        </p>
+
+        <div class="reasons">
+            <h3>Assessment Details</h3>
+
+            <ul id="reasonList">
+                <li>Claim information received</li>
+                <li>Risk rules evaluated</li>
+            </ul>
+        </div>
+
+        <div class="result-buttons">
+            <a href="claim.html" class="btn primary">
+                Check Another Claim
+            </a>
+
+            <a href="dashboard.html" class="btn secondary">
+                Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

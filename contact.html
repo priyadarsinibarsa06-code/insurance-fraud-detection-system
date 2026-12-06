@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - FraudShield</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🛡️ FraudShield</div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="claim.html">Check Claim</a>
+        <a href="history.html">History</a>
+        <a href="about.html">About</a>
+    </div>
+</nav>
+
+<section class="contact-section">
+
+    <div class="form-header">
+        <p class="tagline">GET IN TOUCH</p>
+        <h1>Contact Us</h1>
+        <p>Have questions? Send us a message.</p>
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <h2>Let's Connect</h2>
+
+            <p>
+                For questions or feedback regarding the Insurance Fraud
+                Detection System, contact us through the form.
+            </p>
+
+            <div class="contact-item">
+                📧
+                <span>support@fraudshield.com</span>
+            </div>
+
+            <div class="contact-item">
+                📞
+                <span>+91 98765 43210</span>
+            </div>
+
+            <div class="contact-item">
+                📍
+                <span>Bhubaneswar, Odisha</span>
+            </div>
+        </div>
+
+        <div class="contact-form">
+
+            <form onsubmit="sendMessage(event)">
+
+                <label>Name</label>
+                <input type="text" placeholder="Your name" required>
+
+                <label>Email</label>
+                <input type="email" placeholder="Your email" required>
+
+                <label>Message</label>
+                <textarea placeholder="Write your message..."
+                          required></textarea>
+
+                <button class="btn primary full-btn">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

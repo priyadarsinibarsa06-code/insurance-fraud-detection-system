@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FraudShield</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🛡️ FraudShield</div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="claim.html">Check Claim</a>
+        <a href="history.html">History</a>
+        <a href="about.html">About</a>
+    </div>
+</nav>
+
+<section class="dashboard">
+
+    <div class="dashboard-header">
+        <div>
+            <p class="tagline">OVERVIEW</p>
+            <h1>Dashboard</h1>
+            <p>Monitor insurance claim activities.</p>
+        </div>
+
+        <a href="claim.html" class="btn primary">
+            + New Claim
+        </a>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <span class="stat-icon">📄</span>
+            <h3>Total Claims</h3>
+            <strong>128</strong>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-icon">✅</span>
+            <h3>Verified Claims</h3>
+            <strong>94</strong>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-icon">⚠️</span>
+            <h3>Suspicious Claims</h3>
+            <strong>21</strong>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-icon">❌</span>
+            <h3>Rejected Claims</h3>
+            <strong>13</strong>
+        </div>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <h2>Recent Claims</h2>
+
+            <table>
+                <tr>
+                    <th>Claim ID</th>
+                    <th>Customer</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+
+                <tr>
+                    <td>CLM001</td>
+                    <td>Rahul Kumar</td>
+                    <td>₹2,50,000</td>
+                    <td><span class="verified">Verified</span></td>
+                </tr>
+
+                <tr>
+                    <td>CLM002</td>
+                    <td>Anita Das</td>
+                    <td>₹7,80,000</td>
+                    <td><span class="suspicious">Suspicious</span></td>
+                </tr>
+
+                <tr>
+                    <td>CLM003</td>
+                    <td>Rohan Singh</td>
+                    <td>₹1,20,000</td>
+                    <td><span class="verified">Verified</span></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>Quick Actions</h2>
+
+            <a href="claim.html" class="quick-action">
+                🔍 Analyze New Claim
+            </a>
+
+            <a href="history.html" class="quick-action">
+                📋 View Claim History
+            </a>
+
+            <a href="about.html" class="quick-action">
+                ℹ️ About System
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

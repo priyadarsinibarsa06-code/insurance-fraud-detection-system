@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | FraudShield</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at top left, #dceaff, transparent 45%),
+                linear-gradient(135deg, #f4f8ff, #ffffff);
+
+            color: #172944;
+            min-height: 100vh;
+        }
+
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px;
+        }
+
+        /* BRAND */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 28px;
+            text-decoration: none;
+            color: #173f7e;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .brand-icon {
+            font-size: 27px;
+        }
+
+        /* LOGIN CARD */
+
+        .login-card {
+            width: 100%;
+            max-width: 480px;
+            padding: 45px 42px;
+            background: white;
+            border: 1px solid #e4ebf5;
+            border-radius: 24px;
+            box-shadow: 0 20px 55px rgba(30, 65, 110, 0.10);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-header h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: #172944;
+        }
+
+        .login-header p {
+            color: #78879c;
+            font-size: 15px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 11px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 49px;
+            padding: 0 15px;
+            border: 1px solid #dce5f0;
+            border-radius: 10px;
+            background: #fbfcfe;
+            color: #172944;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #2670c8;
+            box-shadow: 0 0 0 3px rgba(38, 112, 200, 0.10);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 70px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #2670c8;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* LOGIN BUTTON */
+
+        .login-button {
+            width: 100%;
+            height: 53px;
+            margin-top: 3px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(100deg, #174483, #2674c9);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(28, 83, 150, 0.20);
+            transition: 0.25s;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(28, 83, 150, 0.25);
+        }
+
+        .login-button:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        /* MESSAGE */
+
+        .message {
+            display: none;
+            margin-top: 17px;
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .message.error {
+            display: block;
+            background: #fff0f0;
+            color: #bd3434;
+        }
+
+        .message.success {
+            display: block;
+            background: #eaf9f0;
+            color: #187947;
+        }
+
+        /* REGISTER */
+
+        .register-text {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 14px;
+            color: #78879c;
+        }
+
+        .register-text a,
+        .back-home a {
+            color: #2670c8;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .register-text a:hover,
+        .back-home a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .demo-note {
+            margin-top: 22px;
+            text-align: center;
+            color: #8995a7;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 520px) {
+            .login-card {
+                padding: 32px 23px;
+            }
+
+            .login-header h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <!-- BRAND -->
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">🛡️</span>
+            <span>FraudShield</span>
+        </a>
+
+
+        <!-- LOGIN CARD -->
+
+        <section class="login-card">
+
+            <div class="login-header">
+                <h1>Welcome Back</h1>
+                <p>Login to your account</p>
+            </div>
+
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter password"
+                            autocomplete="current-password"
+                            minlength="4"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            id="showPassword"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-button"
+                    id="loginButton"
+                >
+                    Login
+                </button>
+
+
+                <div
+                    id="message"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+            </form>
+
+
+            <!-- REGISTER -->
+
+            <div class="register-text">
+                Don't have an account?
+                <a href="#" id="registerLink">Register</a>
+            </div>
+
+
+            <!-- HOME -->
+
+            <div class="back-home">
+                <a href="index.html">← Back to Home</a>
+            </div>
+
+
+            <p class="demo-note">
+                FraudShield Frontend Demonstration<br>
+                Demo login only — real account verification is not enabled.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const form = document.getElementById("loginForm");
+            const emailInput = document.getElementById("email");
+            const passwordInput = document.getElementById("password");
+            const loginButton = document.getElementById("loginButton");
+            const message = document.getElementById("message");
+            const showPassword = document.getElementById("showPassword");
+
+
+            // SHOW / HIDE PASSWORD
+
+            showPassword.addEventListener("click", function () {
+
+                if (passwordInput.type === "password") {
+                    passwordInput.type = "text";
+                    showPassword.textContent = "Hide";
+                } else {
+                    passwordInput.type = "password";
+                    showPassword.textContent = "Show";
+                }
+
+            });
+
+
+            // MESSAGE FUNCTION
+
+            function displayMessage(text, type) {
+
+                message.textContent = text;
+                message.className = "message " + type;
+
+            }
+
+
+            // LOGIN FORM
+
+            form.addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                const email = emailInput.value.trim();
+                const password = passwordInput.value;
+
+
+                // VALIDATE EMAIL
+
+                if (!emailInput.checkValidity() || email === "") {
+
+                    displayMessage(
+                        "Please enter a valid email address.",
+                        "error"
+                    );
+
+                    emailInput.focus();
+                    return;
+
+                }
+
+
+                // VALIDATE PASSWORD
+
+                if (password.trim().length < 4) {
+
+                    displayMessage(
+                        "Password must contain at least 4 characters.",
+                        "error"
+                    );
+
+                    passwordInput.focus();
+                    return;
+
+                }
+
+
+                // FRONTEND DEMO LOGIN
+
+                loginButton.disabled = true;
+                loginButton.textContent = "Logging in...";
+
+                displayMessage(
+                    "Demo login successful! Opening dashboard...",
+                    "success"
+                );
+
+
+                // SAVE DEMO SESSION
+
+                try {
+
+                    sessionStorage.setItem(
+                        "fraudShieldLoggedIn",
+                        "true"
+                    );
+
+                    sessionStorage.setItem(
+                        "fraudShieldEmail",
+                        email
+                    );
+
+                } catch (error) {
+
+                    // Navigation can still work without session storage.
+
+                }
+
+
+                // OPEN DASHBOARD
+
+                setTimeout(function () {
+
+                    window.location.href = "dashboard.html";
+
+                }, 700);
+
+            });
+
+
+            // REGISTER MESSAGE
+
+            document.getElementById("registerLink").addEventListener(
+                "click",
+                function (event) {
+
+                    event.preventDefault();
+
+                    displayMessage(
+                        "Registration is not available in this frontend demo.",
+                        "error"
+                    );
+
+                }
+            );
+
+        });
+    </script>
+
+</body>
+
+</html>
